@@ -50,6 +50,21 @@ main {
     
 }
 
+#pixelArea {
+    display:grid;
+    grid-template-columns: repeat(16, 1fr);
+    width: 330px;
+    aspect-ratio: 1;
+    background: white;
+    border: 1px solid #444;
+}
+
+
+.pixel {
+    border: 1px solid #e5e5e5;
+    background: white;
+}
+
 h2 {
     font-size: 17px;
     margin-bottom: 25px;
