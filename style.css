@@ -94,3 +94,18 @@ button:hover {
         padding: 20px;
     }
 }
+
+#colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap:10px;
+}
+
+.color-box {
+    width : 33px;
+    height: 33px;
+    padding: 0;
+    border:  2px solid #555;
+    border-radius: 6px;
+    cursor: pointer;
+}

@@ -29,3 +29,31 @@ document.addEventListener("pointerup", () => {
     isDrawing = false;
 });
 
+const colors =[
+        "#ff2d95",
+    "#ff5757",
+    "#ffae42",
+    "#ffe45e",
+    "#65e63d",
+    "#35c9a5",
+    "#45a3ff",
+    "#9565ff",
+    "#ffffff",
+    "#000000"
+];
+
+const colorContainer = document.getElementById("colors");
+colors.forEach((color) => {
+    const colorBox = document.createElement("button");
+
+    colorBox.style.backgroundColor = color;
+    colorBox.classList.add("color-box");
+
+    colorBox.addEventListener("click", () => {
+        currentColor = color;
+
+
+});
+
+colorContainer.appendChild(colorBox);
+});
