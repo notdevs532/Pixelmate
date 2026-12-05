@@ -54,11 +54,22 @@ colors.forEach((color) => {
     colorBox.addEventListener("click", () => {
         currentColor = color;
 
+         document.querySelectorAll(".color-box").forEach((box) => {
+            box.classList.remove("active");
+        });
+        colorBox.classList.add("active");
 
-});
+        });
+      colorContainer.appendChild(colorBox);
 
-colorContainer.appendChild(colorBox);
-});
+      const firstColor = document.querySelector(".color-box");
+
+      if (firstColor) {
+        firstColor.classList.add("active");
+
+      }  
+
+        });
 
 const brush = document.getElementById("brush");
 const eraser = document.getElementById("eraser");
@@ -66,20 +77,30 @@ const clear = document.getElementById("clear");
 
 brush.addEventListener("click", () => {
      currentColor = "#ff2d95";
+
+     brush.classList.add("active");
+    eraser.classList.remove("active");
 });
 
 eraser.addEventListener("click", () =>{
     currentColor = "white";
+    eraser.classList.add("active");
+    brush.classList.remove("active");
 });
 
+brush.classList.add("active");
+
+
 clear.addEventListener("click", () => {
-    saveState();1
+    saveState();
     const pixels = document.querySelectorAll(".pixel");
 
     pixels.forEach((pixel) =>{
         pixel.style.backgroundColor = "white";
     });
+
     });
+
 
     const download = document.getElementById("download");
     download.addEventListener("click", () => {

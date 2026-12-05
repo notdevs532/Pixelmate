@@ -109,3 +109,18 @@ button:hover {
     border-radius: 6px;
     cursor: pointer;
 }
+
+.color-box.active {
+    border : 3px solid white;
+    outline: 2px solid #ff2d95;
+    transform: scale(1.12);
+}
+
+
+button.active {
+    background: #ff2d95;
+    color:white;
+    border : 3px solid white;
+
+    transform: scale(1);
+}
