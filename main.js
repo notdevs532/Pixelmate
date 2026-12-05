@@ -33,15 +33,47 @@ document.addEventListener("pointerup", () => {
 
 const colors =[
         "#ff2d95",
-    "#ff5757",
-    "#ffae42",
-    "#ffe45e",
-    "#65e63d",
-    "#35c9a5",
-    "#45a3ff",
-    "#9565ff",
-    "#ffffff",
-    "#000000"
+   "#FF1744",
+"#E91E63",
+"#FF69B4",
+"#F48FB1",
+"#C2185B",
+"#FF8A80",
+
+"#FF5722",
+"#FF9800",
+"#FFC107",
+"#FFEB3B",
+"#FFD54F",
+"#FBC02D",
+
+"#8BC34A",
+"#4CAF50",
+"#00C853",
+"#009688",
+"#A5D6A7",
+"#2E7D32",
+
+"#03A9F4",
+"#2196F3",
+"#1565C0",
+"#00BCD4",
+"#80DEEA",
+"#0D47A1",
+
+"#9C27B0",
+"#673AB7",
+"#7E57C2",
+"#CE93D8",
+"#E040FB",
+"#512DA8",
+
+"#795548",
+"#A1887F",
+"#9E9E9E",
+"#607D8B",
+"#424242",
+"#F5F5F5"
 ];
 
 const colorContainer = document.getElementById("colors");
