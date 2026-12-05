@@ -1,4 +1,4 @@
-
+let undoStack = [];
 let isDrawing = false;
 let currentColor = "#ff2d95";
 
@@ -13,7 +13,9 @@ for (let i = 0; i < 256; i++) {
     canvas.appendChild(pixel);
 
     pixel.addEventListener("pointerdown", () => {
+          saveState();
         isDrawing = true;
+      
         pixel.style.backgroundColor = currentColor;
     });
 
@@ -71,6 +73,7 @@ eraser.addEventListener("click", () =>{
 });
 
 clear.addEventListener("click", () => {
+    saveState();1
     const pixels = document.querySelectorAll(".pixel");
 
     pixels.forEach((pixel) =>{
@@ -105,3 +108,28 @@ clear.addEventListener("click", () => {
            link.click();
 
         });
+
+    
+    function saveState() {
+        const pixels = document.querySelectorAll(".pixel");
+        const state = [];
+        pixels.forEach((pixel) => {
+            state.push(pixel.style.backgroundColor);
+
+        });
+
+        undoStack.push(state);
+    }
+
+    const undo = document.getElementById("undo");
+    undo.addEventListener(("click"), () => {
+        if(undoStack.length === 0) return;
+
+        const previousState = undoStack.pop();
+
+        const pixels = document.querySelectorAll(".pixel");
+
+        pixels.forEach((pixel, index) => {
+            pixel.style.backgroundColor = previousState[index];
+        })
+    })
