@@ -77,3 +77,31 @@ clear.addEventListener("click", () => {
         pixel.style.backgroundColor = "white";
     });
     });
+
+    const download = document.getElementById("download");
+    download.addEventListener("click", () => {
+        const canvas = document.createElement("canvas");
+
+    canvas.width = 320;
+    canvas.height = 320;
+
+    const ctx = canvas.getContext("2d");
+    const pixels = document.querySelectorAll(".pixel");
+        
+    pixels.forEach((pixel, index) => {
+        const x = (index % 16) * 20;
+        const y = Math.floor(index / 16) * 20;
+
+        const color = getComputedStyle(pixel).backgroundColor;
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, 20, 20);
+           });
+
+           const link = document.createElement("a");
+
+           link.download = "poxel-art.png";
+           link.href = canvas.toDataURL("image/png");
+
+           link.click();
+
+        });
