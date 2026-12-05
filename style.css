@@ -52,7 +52,7 @@ main {
 
 #pixelArea {
     display:grid;
-    grid-template-columns: repeat(16, 1fr);
+    grid-template-columns: repeat(var(--grid-size),1fr);
     width: 330px;
     aspect-ratio: 1;
     background: white;
@@ -63,6 +63,8 @@ main {
 .pixel {
     border: 1px solid #e5e5e5;
     background: white;
+    width: 100%;
+    aspect-ratio: 1/1;
 }
 
 h2 {

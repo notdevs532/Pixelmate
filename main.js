@@ -5,7 +5,12 @@ let currentColor = "#ff2d95";
 
 const canvas = document.getElementById("pixelArea");
 
-for (let i = 0; i < 256; i++) {
+function createGrid(size) {
+
+    canvas.innerHTML ="";
+    canvas.style.setProperty("--grid-size",size);
+
+for (let i = 0; i < size * size; i++) {
 
     const pixel = document.createElement("div");
 
@@ -29,8 +34,21 @@ for (let i = 0; i < 256; i++) {
 
 }
 
+
+}
+
 document.addEventListener("pointerup", () => {
     isDrawing = false;
+});
+
+createGrid(16);
+
+const gridSize = document.getElementById("gridSize");
+
+gridSize.addEventListener("change",() =>{
+    const  size =Number(gridSize.value);
+       createGrid(size);
+
 });
 
 const colors =[
