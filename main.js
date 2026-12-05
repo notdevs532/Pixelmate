@@ -1,3 +1,5 @@
+let currentGridSize = 16;
+
 let undoStack = [];
 let redosStack = [];
 let isDrawing = false;
@@ -6,7 +8,9 @@ let currentColor = "#ff2d95";
 const canvas = document.getElementById("pixelArea");
 
 function createGrid(size) {
-
+    currentGridSize = size;
+    undoStack = [];
+    redosStack = [];
     canvas.innerHTML ="";
     canvas.style.setProperty("--grid-size",size);
 
@@ -159,15 +163,15 @@ clear.addEventListener("click", () => {
     download.addEventListener("click", () => {
         const canvas = document.createElement("canvas");
 
-    canvas.width = 320;
-    canvas.height = 320;
+    canvas.width = currentGridSize * 20;
+    canvas.height = currentGridSize *  20;
 
     const ctx = canvas.getContext("2d");
     const pixels = document.querySelectorAll(".pixel");
         
     pixels.forEach((pixel, index) => {
-        const x = (index % 16) * 20;
-        const y = Math.floor(index / 16) * 20;
+        const x = (index % currentGridSize) * 20;
+        const y = Math.floor(index / currentGridSize) * 20;
 
         const color = getComputedStyle(pixel).backgroundColor;
         ctx.fillStyle = color;
@@ -254,18 +258,30 @@ clear.addEventListener("click", () => {
             artwork.push(pixel.style.backgroundColor);
         });
 
+        const saveData = {
+            size: currentGridSize,
+            pixels:artwork
+        };
+
         localStorage.setItem("savedArtwork",  JSON.stringify(artwork));
 
         alert("Artwork saved successfully!");
     });
 
-    const savedArtwork = localStorage.getItem("savedArtwork");
+    const savedArtwork = localStorage.getItem("saveData");
 
     if(savedArtwork) {
-        const Artwork = JSON.parse(savedArtwork);
+        const data =JSON.parse(savedArtwork);
+
+        const size = Array.isArray(data)? 16 : data.size;
+    const savedPixels = Array.isArray(data) ? data : data.pixels;
+
+        createGrid(data.size);
+
         const pixels = document.querySelectorAll(".pixel");
 
         pixels.forEach((pixel,index) => {
-            pixel.style.backgroundColor = Artwork[index];
+            pixel.style.backgroundColor = savedPixels[index];
         });
+        gridSize.value = size;
     }
