@@ -1,4 +1,5 @@
 let undoStack = [];
+let redosStack = [];
 let isDrawing = false;
 let currentColor = "#ff2d95";
 
@@ -13,6 +14,7 @@ for (let i = 0; i < 256; i++) {
     canvas.appendChild(pixel);
 
     pixel.addEventListener("pointerdown", () => {
+        redosStack = [];
           saveState();
         isDrawing = true;
       
@@ -124,6 +126,7 @@ brush.classList.add("active");
 
 
 clear.addEventListener("click", () => {
+    redosStack = [];
     saveState();
     const pixels = document.querySelectorAll(".pixel");
 
@@ -178,11 +181,41 @@ clear.addEventListener("click", () => {
     undo.addEventListener(("click"), () => {
         if(undoStack.length === 0) return;
 
-        const previousState = undoStack.pop();
-
         const pixels = document.querySelectorAll(".pixel");
+
+        const currentState = [];
+
+        pixels.forEach((pixel) => {
+             currentState.push(pixel.style.backgroundColor);
+        });
+
+        redosStack.push(currentState);
+
+        const previousState = undoStack.pop();
 
         pixels.forEach((pixel, index) => {
             pixel.style.backgroundColor = previousState[index];
-        })
+        });
+    });
+
+    const redo = document.getElementById("redo");
+    redo.addEventListener("click",() => {
+
+        if(redosStack.length === 0) return;
+
+        const pixels = document.querySelectorAll(".pixel");
+
+        const currentState = [];
+
+        pixels.forEach((pixel) => {
+            currentState.push(pixel.style.backgroundColor);
+        });
+
+        undoStack.push(currentState);
+
+        const nextState = redosStack.pop();
+
+         pixels.forEach((pixel, index) => {
+        pixel.style.backgroundColor = nextState[index];
+    });
     })
