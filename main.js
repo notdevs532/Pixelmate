@@ -57,3 +57,23 @@ colors.forEach((color) => {
 
 colorContainer.appendChild(colorBox);
 });
+
+const brush = document.getElementById("brush");
+const eraser = document.getElementById("eraser");
+const clear = document.getElementById("clear");
+
+brush.addEventListener("click", () => {
+     currentColor = "#ff2d95";
+});
+
+eraser.addEventListener("click", () =>{
+    currentColor = "white";
+});
+
+clear.addEventListener("click", () => {
+    const pixels = document.querySelectorAll(".pixel");
+
+    pixels.forEach((pixel) =>{
+        pixel.style.backgroundColor = "white";
+    });
+    });
