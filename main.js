@@ -218,4 +218,36 @@ clear.addEventListener("click", () => {
          pixels.forEach((pixel, index) => {
         pixel.style.backgroundColor = nextState[index];
     });
-    })
+    });
+    
+    const customColors = document.getElementById("customColors");
+
+    customColors.addEventListener("input", () => {
+        currentColor = customColors.value;
+    });
+
+    const save = document.getElementById("save");
+    save.addEventListener("click", () => {
+
+        const pixels = document.querySelectorAll(".pixel")
+        const artwork =[];
+
+        pixels.forEach((pixel) => {
+            artwork.push(pixel.style.backgroundColor);
+        });
+
+        localStorage.setItem("savedArtwork",  JSON.stringify(artwork));
+
+        alert("Artwork saved successfully!");
+    });
+
+    const savedArtwork = localStorage.getItem("savedArtwork");
+
+    if(savedArtwork) {
+        const Artwork = JSON.parse(savedArtwork);
+        const pixels = document.querySelectorAll(".pixel");
+
+        pixels.forEach((pixel,index) => {
+            pixel.style.backgroundColor = Artwork[index];
+        });
+    }
