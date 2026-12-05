@@ -124,3 +124,48 @@ button.active {
 
     transform: scale(1);
 }
+
+@media (max-width: 900px) {
+
+    .editor {
+        flex-direction: column;
+        align-items:center;
+
+    }
+
+    .canvas,
+    .tools,
+    .pallete {
+        width:100%;
+        max-width: 500px;
+    }
+
+}
+
+@media (max-width:500px) {
+
+    header {
+        padding:20px;
+
+}
+
+main {
+    padding:15px;
+}
+
+.canvas {
+    width:100%;
+    padding:20px;
+}
+#pixelArea {
+    width:100%;
+    max-width: 360px;
+        aspect-ratio: 1;
+        margin: auto;
+  
+}
+
+.tool button {
+    margin-bottom: 10px;
+}
+}
