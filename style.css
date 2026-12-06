@@ -171,3 +171,22 @@ main {
     margin-bottom: 10px;
 }
 }
+
+
+#gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.gallery-card {
+    background: #171321;
+    border:  1px solid #ff2d95;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.gallery-card button {
+    margin: 5px;
+    cursor: pointer;
+}

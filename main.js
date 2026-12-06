@@ -248,40 +248,110 @@ clear.addEventListener("click", () => {
         currentColor = customColors.value;
     });
 
-    const save = document.getElementById("save");
-    save.addEventListener("click", () => {
+  
+    const  gallery = document.getElementById("gallery")
+    function renderGallery() {
 
-        const pixels = document.querySelectorAll(".pixel")
-        const artwork =[];
+        gallery.innerHTML = "";
 
-        pixels.forEach((pixel) => {
-            artwork.push(pixel.style.backgroundColor);
+        const artworks = JSON.parse(
+            localStorage.getItem("savedArtworks") || "[]"
+        );
+
+        artworks.forEach(artwork => {
+
+            const card = document.createElement("div");
+            card.classList.add("gallery-card");
+
+            const title = document.createElement("h3");
+            title.textContent = artwork.name;
+
+            const size = document.createElement("p");
+            size.textContent = `${artwork.size}  ×  ${artwork.size}`;
+
+            const loadBtn = document.createElement("button");
+            loadBtn.textContent = "Load";
+
+            loadBtn.addEventListener("click", () => {
+
+                createGrid(artwork.size);
+
+                const pixels = document.querySelectorAll(".pixel");
+
+                pixels.forEach((pixel, index) => {
+                    pixel.style.backgroundColor = artwork.pixels[index] || "white";
+                });
+
+                gridSize.value = artwork.size;
+
+                localStorage.setItem(
+                    "savedArtwork",
+                    JSON.stringify(artwork)
+                );
+            });
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+
+            deleteBtn.addEventListener("click", () => {
+                const updated = artworks.filter(item =>
+                    item.id !== artwork.id
+                );
+
+                localStorage.setItem(
+                    "savedArtworks",
+                    JSON.stringify(updated)
+                );
+
+                renderGallery();
+            });
+
+            card.append(title, size, loadBtn, deleteBtn);
+            gallery.appendChild(card);
         });
+    }
 
-        const saveData = {
-            size: currentGridSize,
-            pixels:artwork
-        };
+    renderGallery();
 
-        localStorage.setItem("savedArtwork",  JSON.stringify(artwork));
+     
+const save = document.getElementById("save");
 
-        alert("Artwork saved successfully!");
+save.addEventListener("click", () => {
+
+    const pixels = document.querySelectorAll(".pixel");
+    const artwork = [];
+
+    pixels.forEach(pixel => {
+        artwork.push(pixel.style.backgroundColor);
     });
 
-    const savedArtwork = localStorage.getItem("saveData");
+    const name = prompt("Name your artwork:");
+    if (!name || !name.trim()) return;
 
-    if(savedArtwork) {
-        const data =JSON.parse(savedArtwork);
+    const savedData = {
+        id: Date.now(),
+        name: name.trim(),
+        size: currentGridSize,
+        pixels: artwork
+    };
 
-        const size = Array.isArray(data)? 16 : data.size;
-    const savedPixels = Array.isArray(data) ? data : data.pixels;
+    let artworks = JSON.parse(
+        localStorage.getItem("savedArtworks") || "[]"
+    );
 
-        createGrid(data.size);
+    artworks.push(savedData);
 
-        const pixels = document.querySelectorAll(".pixel");
+    localStorage.setItem(
+        "savedArtworks",
+        JSON.stringify(artworks)
+    );
 
-        pixels.forEach((pixel,index) => {
-            pixel.style.backgroundColor = savedPixels[index];
-        });
-        gridSize.value = size;
-    }
+    localStorage.setItem(
+        "savedArtwork",
+        JSON.stringify(savedData)
+    );
+
+    renderGallery();
+
+    alert("Artwork saved successfully!");
+});
